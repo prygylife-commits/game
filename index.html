@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+	<title>Новый проект</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+	
+	<!-- Made with Construct, the game and app creator :: https://www.construct.net -->
+	<meta name="generator" content="Scirra Construct">
+
+
+
+	<link rel="manifest" href="appmanifest.json">
+	<link rel="apple-touch-icon" sizes="128x128" href="icons/Иконка-128.png">
+	<link rel="apple-touch-icon" sizes="256x256" href="icons/Иконка-256.png">
+	<link rel="apple-touch-icon" sizes="512x512" href="icons/Иконка-512.png">
+	<link rel="icon" type="image/png" href="icons/Иконка-512.png">
+
+	<link rel="stylesheet" href="style.css">
+
+
+
+</head> 
+ 
+<body>
+
+	
+
+<!-- <script>
+if (location.protocol.substr(0, 4) === "file")
+{
+	alert("Web exports won't work until you upload them. (When running on the file: protocol, browsers block many features from working for security reasons.)");
+}
+</script> -->
+	
+	<noscript>
+		<div id="notSupportedWrap">
+			<h2 id="notSupportedTitle">This content requires JavaScript</h2>
+			<p class="notSupportedMessage">JavaScript appears to be disabled. Please enable it to view this content.</p>
+		</div>
+	</noscript>
+	<script src="scripts/modernjscheck.js"></script>
+	<script src="scripts/supportcheck.js"></script>
+	<!-- <script src="scripts/offlineclient.js" type="module"></script> -->
+	<script src="scripts/main.js" type="module"></script>
+	<script src="scripts/register-sw.js" type="module"></script>
+	<div id="debug" style="position: fixed; top: 0; left: 0; background: white; padding: 10px; z-index: 9999;">
+    Загрузка...
+</div>
+
+<script>
+	// Добавьте этот скрипт в index.html
+async function loadLocalFile(path) {
+    try {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error('File not found');
+        return await response.text();
+    } catch (e) {
+        // Альтернативный способ через XMLHttpRequest
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', path);
+            xhr.onload = () => resolve(xhr.responseText);
+            xhr.onerror = reject;
+            xhr.send();
+        });
+    }
+}
+
+// Загрузка и выполнение скрипта
+async function loadScript(path) {
+    const code = await loadLocalFile(path);
+    const script = document.createElement('script');
+    script.textContent = code;
+    document.head.appendChild(script);
+}
+
+// Загрузить все скрипты
+window.addEventListener('DOMContentLoaded', async () => {
+    await loadScript('scripts/modernjscheck.js');
+    await loadScript('scripts/supportcheck.js');
+    await loadScript('scripts/offlineclient.js');
+    await loadScript('scripts/main.js');
+});
+// Диагностика загрузки скриптов
+window.addEventListener('load', function() {
+    console.log('Все ресурсы загружены');
+    document.getElementById('debug').innerHTML += '<br>Страница загружена';
+    
+    // Проверка существования скриптов
+    ['main.js', 'modernjscheck.js', 'supportcheck.js'].forEach(function(script) {
+        var scriptExists = document.querySelector('script[src="scripts/' + script + '"]');
+        console.log(script + ' подключен:', scriptExists);
+        document.getElementById('debug').innerHTML += '<br>' + script + ': ' + (scriptExists ? 'OK' : 'НЕ НАЙДЕН');
+    });
+});
+</script>
+
+</body> 
+</html>

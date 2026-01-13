@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Construct App</title>
+    <script>
+        // Обход CORS через iframe
+        document.addEventListener('DOMContentLoaded', () => {
+            const iframe = document.createElement('iframe');
+            iframe.style.width = '100%';
+            iframe.style.height = '100vh';
+            iframe.style.border = 'none';
+            iframe.sandbox = 'allow-scripts allow-same-origin';
+            
+            // Читаем файл и вставляем в iframe
+            fetch('index.html')
+                .then(r => r.text())
+                .then(html => {
+                    const blob = new Blob([html], {type: 'text/html'});
+                    iframe.src = URL.createObjectURL(blob);
+                    document.body.appendChild(iframe);
+                });
+        });
+    </script>
+</head>
+<body style="margin:0;padding:0;"></body>
+</html>
